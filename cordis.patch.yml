@@ -1,0 +1,4 @@
+- insert:
+    - id: file-explorer
+      name: 'dsh-file-explorer'
+      config: {}
