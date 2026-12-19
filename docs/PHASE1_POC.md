@@ -107,3 +107,10 @@
 - 宿主新增 /file-explorer/api/read?path=（文本≤512KB，或 binary+size+mime）与 /file-explorer/api/raw?path=（图片等原始字节，≤16MB）。客户端点击文件→预览面板（返回按钮、文件名、大小、文本 pre 或 img；二进制提示暂不支持）。
 - 宿主 /file-explorer/api/autocomplete：带 \ 或 / 仍按路径前缀补全；无分隔符的纯名字→5 分钟内存缓存目录索引（四盘、深度≤4、≤20000 条、≤3.5s），按名字包含匹配（workspace→F:\WorkSpace…；国际端→F:\WorkSpace\国际端上海）；单字母/空→盘符+前缀匹配目录。
 - 工作区不是 git 仓库（无 .git）；本会话 child_process 被 EPERM 禁止，无法执行 git 命令。
+
+## 12. 第八轮（2026-12-19）：悬浮预览 + 视图模式 + 关闭即恢复
+
+- 预览改为独立悬浮窗：react-dom 的 createPortal 到 document.body 内 [data-file-explorer-preview] 容器（ReactDOM=unwrap(require("react-dom")); getPreviewHost(); .fe-pv-float position:fixed 右侧 520px 可拖 .fe-pv-resize 左边改宽 pvW；关闭按钮 icon("x")）。预览不再占 file 栏、不再扩列宽（移除 previewOpen 与 prePv 效果）。
+- 关闭（左侧文件夹按钮）→ visible=false → el display none + removeTracks(4→3) + rightbar.gridColumn="" → 页面恢复 3 栏；预览悬浮窗独立存在（关闭它用 X）。
+- 视图模式：fe-bar 新增 多列/列表/树 按钮（localStorage dsh-file-explorer:mode，默认多列）。列表模式只显示当前最深目录列表；树模式 cols[0].path 懒加载 treeKids/treeOpen，递归 renderTree；都调 openPreviewFile(full,name)。
+- 图标新增 down / x；CSS 增 .fe-pv-float/.fe-pv-resize/.fe-modes/.fe-mode/.fe-tree/.fe-tree-row。
