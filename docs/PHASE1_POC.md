@@ -120,3 +120,9 @@
 - 悬浮预览窗可拖动：.fe-pv-head onMouseDown=startPvDrag（排除按钮；getBoundingClientRect 起算，pvBox state 控制 left/top/width/height；无 pvBox 时仍 right:24;top:64;bottom:56 默认）。左边 .fe-pv-resize 调宽同时更新 pvBox。
 - 格式：PDF（host mimeOf 加 .pdf→application/pdf；iframe src=/file-explorer/api/raw）；HTML（iframe sandbox="" srcDoc=content）；JSON（JSON.parse→stringify 2 美化）；md/csv 原有。
 - 动画：@keyframes fe-in（.fe-pv-float/.fe-sugs 入场），.fe-row/.fe-btn/.fe-mode/.fe-crumb 背景色过渡 .12s。
+
+## 14. 第十轮（2026-12-21）：顶部文字重叠修复
+
+- 现象：工具栏下方导航栏/新建文件上方/顶部搜索栏/文件夹前几行文字叠在一起（m01070, m01102）。首次猜测弹性换行无效。
+- 根因（推断）：.fe-root 是 height:100% 的 flex 纵向容器，子项 .fe-bar/.fe-nav/.fe-acts/.fe-notice/.fe-search 未设 flex:none（默认 shrink:1），内容超高时被压缩到内容高度以下，溢出的文字与相邻行重叠。
+- 修复：.fe-root 加 overflow:hidden；.fe-root>.fe-bar/.fe-nav/.fe-acts/.fe-notice/.fe-search 设 flex:none；.fe-root>.fe-main、.fe-cols、.fe-tree 设 flex:1 1 0%;min-height:0（只让列表区伸缩滚动）。commit e5aef27 → 远端 bbe3d02。
