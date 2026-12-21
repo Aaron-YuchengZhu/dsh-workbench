@@ -114,3 +114,9 @@
 - 关闭（左侧文件夹按钮）→ visible=false → el display none + removeTracks(4→3) + rightbar.gridColumn="" → 页面恢复 3 栏；预览悬浮窗独立存在（关闭它用 X）。
 - 视图模式：fe-bar 新增 多列/列表/树 按钮（localStorage dsh-file-explorer:mode，默认多列）。列表模式只显示当前最深目录列表；树模式 cols[0].path 懒加载 treeKids/treeOpen，递归 renderTree；都调 openPreviewFile(full,name)。
 - 图标新增 down / x；CSS 增 .fe-pv-float/.fe-pv-resize/.fe-modes/.fe-mode/.fe-tree/.fe-tree-row。
+
+## 13. 第九轮（2026-12-21）：更多格式 + 悬浮窗拖动 + 动画
+
+- 悬浮预览窗可拖动：.fe-pv-head onMouseDown=startPvDrag（排除按钮；getBoundingClientRect 起算，pvBox state 控制 left/top/width/height；无 pvBox 时仍 right:24;top:64;bottom:56 默认）。左边 .fe-pv-resize 调宽同时更新 pvBox。
+- 格式：PDF（host mimeOf 加 .pdf→application/pdf；iframe src=/file-explorer/api/raw）；HTML（iframe sandbox="" srcDoc=content）；JSON（JSON.parse→stringify 2 美化）；md/csv 原有。
+- 动画：@keyframes fe-in（.fe-pv-float/.fe-sugs 入场），.fe-row/.fe-btn/.fe-mode/.fe-crumb 背景色过渡 .12s。
